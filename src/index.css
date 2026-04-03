@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Dracula Theme Colors */
+  --color-dracula-bg: #282a36;
+  --color-dracula-current: #44475a;
+  --color-dracula-foreground: #f8f8f2;
+  --color-dracula-comment: #6272a4;
+  --color-dracula-cyan: #8be9fd;
+  --color-dracula-green: #50fa7b;
+  --color-dracula-orange: #ffb86c;
+  --color-dracula-pink: #ff79c6;
+  --color-dracula-purple: #bd93f9;
+  --color-dracula-red: #ff5555;
+  --color-dracula-yellow: #f1fa8c;
+
+  --animate-blink-correct: blink-correct 0.5s ease-in-out 6;
+  --animate-dematerialize: dematerialize 1.5s ease-in forwards;
+
+  @keyframes blink-correct {
+    0%, 100% { background-color: var(--color-dracula-green); border-color: var(--color-dracula-green); opacity: 1; }
+    50% { background-color: var(--color-dracula-bg); border-color: var(--color-dracula-green); opacity: 0.8; }
+  }
+
+  @keyframes dematerialize {
+    0% { transform: scale(1); filter: blur(0) brightness(1); opacity: 1; }
+    50% { transform: scale(1.1) rotate(1deg); filter: blur(10px) brightness(2); opacity: 0.5; }
+    100% { transform: scale(1.5) rotate(2deg); filter: blur(40px) brightness(5); opacity: 0; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-dracula-bg text-dracula-foreground font-sans antialiased selection:bg-dracula-purple selection:text-dracula-bg;
+  }
+
+  /* Focus styles for TV remote navigation */
+  :focus-visible {
+    @apply outline-none ring-4 ring-dracula-purple ring-offset-4 ring-offset-dracula-bg scale-105 transition-all duration-200 z-50;
+  }
+
+  .liquid-input {
+    @apply w-full bg-dracula-bg border-2 border-dracula-purple/20 rounded-2xl px-4 py-3 text-dracula-foreground placeholder:text-dracula-comment/50 focus:border-dracula-purple outline-none transition-all font-bold shadow-inner;
+  }
+
+  .liquid-label {
+    @apply text-[10px] font-black text-dracula-comment uppercase tracking-widest ml-1 mb-2 block;
+  }
+
+  /* Custom Range Input Styling */
+  input[type="range"] {
+    @apply appearance-none bg-dracula-current/40 h-2 rounded-full outline-none transition-all;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    @apply appearance-none w-6 h-6 bg-dracula-purple rounded-full cursor-pointer border-4 border-dracula-bg shadow-[0_0_10px_rgba(189,147,249,0.5)] transition-all hover:scale-110;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    @apply w-6 h-6 bg-dracula-purple rounded-full cursor-pointer border-4 border-dracula-bg shadow-[0_0_10px_rgba(189,147,249,0.5)] transition-all hover:scale-110;
+  }
+}
+
+@layer components {
+  .liquid-card {
+    @apply relative rounded-3xl border-2 transition-all duration-500 backdrop-blur-md overflow-hidden;
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .liquid-button {
+    @apply relative rounded-2xl border-2 font-black transition-all duration-300 overflow-hidden active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .liquid-button:hover:not(:disabled) {
+    @apply -translate-y-1;
+    box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.3);
+  }
+
+  .liquid-button-default {
+    @apply bg-dracula-current/40 border-dracula-purple/30 text-dracula-foreground hover:bg-dracula-current/60 hover:border-dracula-purple;
+  }
+
+  .liquid-button-selected {
+    @apply bg-dracula-purple border-dracula-pink text-dracula-bg scale-[1.02] shadow-[0_0_20px_rgba(189,147,249,0.5)];
+  }
+
+  .liquid-button-correct {
+    @apply bg-dracula-green border-dracula-green text-dracula-bg animate-blink-correct;
+  }
+
+  .liquid-button-wrong {
+    @apply bg-dracula-red border-dracula-red text-dracula-bg;
+  }
+
+  .liquid-glass-highlight {
+    @apply absolute inset-0 pointer-events-none opacity-20 bg-gradient-to-br from-white/40 via-transparent to-transparent z-0;
+  }
+
+  .liquid-progress-container {
+    @apply h-3 md:h-4 w-full bg-dracula-current/50 rounded-full overflow-hidden border border-dracula-purple/20 shadow-inner;
+  }
+
+  .liquid-progress-bar {
+    @apply h-full transition-all duration-500 ease-out relative;
+    box-shadow: 0 0 15px currentColor;
+  }
+
+  .liquid-progress-bar::after {
+    @apply content-[''] absolute inset-0 bg-gradient-to-r from-white/30 to-transparent;
+  }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-2;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-dracula-bg;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-dracula-current rounded-full border-2 border-dracula-bg hover:bg-dracula-comment;
+  }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
